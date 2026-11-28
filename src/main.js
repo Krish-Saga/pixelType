@@ -280,7 +280,6 @@ function typingcheck() {
                         "current",
                     );
                     addClass(currentWord.nextElementSibling, "current");
-                    console.log(allCorrect);
                     wordcheck({ yeah: allCorrect, word: currentWord });
                 } else if (key !== expected && wrongWordCounts.length < 22) {
                     extraIncorrectLetter(key);
@@ -294,6 +293,7 @@ function typingcheck() {
 
                     const previousLetter = currentLetter.previousElementSibling;
 
+                    previousLetter.dataset.uiState = "untyped";
                     addClass(previousLetter, "current");
                     removeClass(previousLetter, "correct");
                     removeClass(previousLetter, "incorrect");
@@ -322,6 +322,7 @@ function typingcheck() {
                 if (lastLetter.classList.contains("extra")) {
                     lastLetter.remove();
                 }
+                lastLetter.dataset.uiState = "untyped";
                 addClass(lastLetter, "current");
                 removeClass(lastLetter, "correct");
                 removeClass(lastLetter, "incorrect");
@@ -336,6 +337,7 @@ function typingcheck() {
                         removeClass(currentEl, "correct");
                         removeClass(currentEl, "incorrect");
                         currentEl = currentEl.previousElementSibling;
+                        currentEl.dataset.uiState = "untyped";
                     }
                     addClass(finalWord, "current");
                     removeClass(currentLetter, "current");
@@ -348,11 +350,12 @@ function typingcheck() {
                     addClass(previousWord, "current");
                     removeClass(currentWord, "current");
                     removeClass(currentLetter, "current");
-                    wordcheck(false, currentWord);
+                    wordcheck({ word: previousWord, untyped: true });
                     const rmPreviousLetters =
                         previousWord.querySelectorAll(":scope>.letter");
                     rmPreviousLetters.forEach((letter) => {
                         letter.classList.remove("correct", "incorrect");
+                        letter.dataset.uiState = "untyped";
                     });
                     if (previousWord.classList.contains("wrongUnderline")) {
                         removeClass(previousWord, "wrongUnderline");
@@ -374,6 +377,7 @@ function typingcheck() {
                     currentWord.querySelectorAll(":scope>.letter");
                 rmWrongLetters.forEach((letter) => {
                     letter.classList.remove("correct", "incorrect");
+                    letter.dataset.uiState = "untyped";
                 });
                 // This is to calculate extra letters input instead of expected space
                 if (wrongWordCounts) {
