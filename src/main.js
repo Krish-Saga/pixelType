@@ -200,6 +200,16 @@ function extraIncorrectLetter(key) {
     extraLetter.classList.add("extra", "letter");
     currentWord.appendChild(extraLetter);
 }
+
+function wordcheck({ yeah = false, word, untyped = false }) {
+    if (yeah) {
+        word.dataset.uiState = "typed";
+    } else if (untyped) {
+        word.dataset.uiState = "untyped";
+    } else {
+        word.dataset.uiState = "typedIncorrectly";
+    }
+}
 function typingcheck() {
     wordinput.focus();
     wordinput.addEventListener("keydown", (ev) => {
@@ -217,7 +227,7 @@ function typingcheck() {
         const currentLetter = document.querySelector(".letter.current");
         const currentWord = document.querySelector(".word.current");
         const wordswrapper = document.getElementById("words");
-        const wrongWordCounts = currentWord.querySelectorAll(":scope>.extra");
+        const wrongWordCounts = currentWord?.querySelectorAll(":scope>.extra");
         const expected = currentLetter?.getAttribute("data-char") || " ";
         if (ev.inputType === "insertText") {
             if (currentLetter && currentWord) {
@@ -237,9 +247,9 @@ function typingcheck() {
                     addClass(nextLetter, "current");
                     addClass(nextWord, "current");
                     addClass(currentWord, "wrongUnderline");
-                    addClass(currentWord, "typedIncorrectly");
                     removeClass(currentWord, "current");
                     removeClass(currentLetter, "current");
+                    wordcheck({ yeah: false, word: currentWord });
                 } else {
                     typemode(true);
                     if (key == expected) {
@@ -259,6 +269,10 @@ function typingcheck() {
                 !currentLetter &&
                 currentWord !== wordswrapper.lastElementChild
             ) {
+                const letrs = currentWord.querySelectorAll(":scope>.letter");
+                const allCorrect = [...letrs].every((letrs) => {
+                    return letrs.dataset.uiState === "correct";
+                });
                 if (key === expected) {
                     removeClass(currentWord, "current");
                     addClass(
@@ -266,6 +280,8 @@ function typingcheck() {
                         "current",
                     );
                     addClass(currentWord.nextElementSibling, "current");
+                    console.log(allCorrect);
+                    wordcheck({ yeah: allCorrect, word: currentWord });
                 } else if (key !== expected && wrongWordCounts.length < 22) {
                     extraIncorrectLetter(key);
                 }
@@ -288,10 +304,17 @@ function typingcheck() {
                     removeClass(currentWord, "current");
 
                     const previousWord = currentWord.previousElementSibling;
-                    addClass(previousWord, "current");
                     if (previousWord.classList.contains("wrongUnderline")) {
                         removeClass(previousWord, "wrongUnderline");
+                        const firstUntypedLetter = previousWord.querySelector(
+                            ':scope > .letter[data-ui-state="untyped"]',
+                        );
+                        addClass(previousWord, "current");
+                        addClass(firstUntypedLetter, "current");
+                    } else {
+                        addClass(previousWord, "current");
                     }
+                    wordcheck({ word: previousWord, untyped: true });
                 }
             } else if (!currentLetter && currentWord) {
                 // this is to check if we are at the end of a word ( space position)
@@ -325,6 +348,7 @@ function typingcheck() {
                     addClass(previousWord, "current");
                     removeClass(currentWord, "current");
                     removeClass(currentLetter, "current");
+                    wordcheck(false, currentWord);
                     const rmPreviousLetters =
                         previousWord.querySelectorAll(":scope>.letter");
                     rmPreviousLetters.forEach((letter) => {
