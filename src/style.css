@@ -24,6 +24,7 @@
 }
 #info {
     font-size: 1rem;
+    font-family: "DivineDeparture";
     color: var(--frost);
     position: relative;
     margin-top: 4rem;
@@ -79,7 +80,7 @@
 
 body {
     height: 100vh;
-    font-family: "Pixelify Sans";
+    font-family: "DivineDeparture";
     cursor: var(--cursor-default);
     background-image: url("./assets/back4.jpg");
     background-size: cover;

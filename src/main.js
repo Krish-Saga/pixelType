@@ -15,6 +15,7 @@ const modeNumbers = document.getElementById("modeNumbers");
 const modes = document.querySelectorAll("#modes >span");
 const modediv = document.getElementById("modes");
 const nav = document.querySelector("nav");
+let gameStart = null;
 
 function modeValue() {
     const numberSpans = document.querySelectorAll("#modeNumbers > span");
@@ -184,7 +185,7 @@ async function processingWords() {
 }
 function typemode(toggle) {
     if (activeMode == "timemode") {
-    } else if ((activeMode = "wordmode")) {
+    } else if (activeMode == "wordmode") {
         console.log("working");
     }
     modeNumbers.style.opacity = (+!toggle).toString();
@@ -192,6 +193,11 @@ function typemode(toggle) {
     nav.style.opacity = (+!toggle).toString();
     cursor.style.animation = "none";
     modediv.style.opacity = (+!toggle).toString();
+}
+function resetletter(letter) {
+    removeClass(letter, "correct");
+    removeClass(letter, "incorrect");
+    letter.dataset.uiState = "untyped";
 }
 function extraIncorrectLetter(key) {
     const currentWord = document.querySelector(".word.current");
@@ -292,11 +298,8 @@ function typingcheck() {
                     removeClass(currentLetter, "current");
 
                     const previousLetter = currentLetter.previousElementSibling;
-
-                    previousLetter.dataset.uiState = "untyped";
+                    resetletter(previousLetter);
                     addClass(previousLetter, "current");
-                    removeClass(previousLetter, "correct");
-                    removeClass(previousLetter, "incorrect");
                 } else if (currentWord.previousElementSibling) {
                     // This code blocks moves cursor and position to the last chracter of the previous word
                     // From first if code block it confirms that this is the firstletter of element word
@@ -322,10 +325,8 @@ function typingcheck() {
                 if (lastLetter.classList.contains("extra")) {
                     lastLetter.remove();
                 }
-                lastLetter.dataset.uiState = "untyped";
                 addClass(lastLetter, "current");
-                removeClass(lastLetter, "correct");
-                removeClass(lastLetter, "incorrect");
+                resetletter(lastLetter);
             }
         } else if (ev.inputType === "deleteWordBackward") {
             if (currentLetter && currentWord) {
@@ -334,10 +335,8 @@ function typingcheck() {
                     const finalWord = currentWord.firstElementChild;
                     let currentEl = currentLetter;
                     while (currentEl) {
-                        removeClass(currentEl, "correct");
-                        removeClass(currentEl, "incorrect");
+                        resetletter(currentEl);
                         currentEl = currentEl.previousElementSibling;
-                        currentEl.dataset.uiState = "untyped";
                     }
                     addClass(finalWord, "current");
                     removeClass(currentLetter, "current");
@@ -354,8 +353,7 @@ function typingcheck() {
                     const rmPreviousLetters =
                         previousWord.querySelectorAll(":scope>.letter");
                     rmPreviousLetters.forEach((letter) => {
-                        letter.classList.remove("correct", "incorrect");
-                        letter.dataset.uiState = "untyped";
+                        resetletter(letter);
                     });
                     if (previousWord.classList.contains("wrongUnderline")) {
                         removeClass(previousWord, "wrongUnderline");
@@ -376,8 +374,7 @@ function typingcheck() {
                 const rmWrongLetters =
                     currentWord.querySelectorAll(":scope>.letter");
                 rmWrongLetters.forEach((letter) => {
-                    letter.classList.remove("correct", "incorrect");
-                    letter.dataset.uiState = "untyped";
+                    resetletter(letter);
                 });
                 // This is to calculate extra letters input instead of expected space
                 if (wrongWordCounts) {
