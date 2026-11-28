@@ -15,7 +15,11 @@ const modeNumbers = document.getElementById("modeNumbers");
 const modes = document.querySelectorAll("#modes >span");
 const modediv = document.getElementById("modes");
 const nav = document.querySelector("nav");
-let gameStart = null;
+let timeLeft = 0;
+let timeInterval = null;
+let testStarted = false;
+let completeWords = 0;
+const timer = document.createElement("span");
 
 function modeValue() {
     const numberSpans = document.querySelectorAll("#modeNumbers > span");
@@ -118,19 +122,28 @@ function moveWindow() {
     requestAnimationFrame(moveCursor);
     textareaMove();
 }
-function timer(activemodeValue) {
+function startTimer() {
+    if (testStarted) return;
+    testStarted = true;
+    timer.style.opacity = "1";
     const info = document.getElementById("info");
-    const timer = document.createElement("span");
-    let timeLeft = activemodeValue;
     timer.classList.add("timer");
     info.appendChild(timer);
-    setInterval(() => {
+    timeLeft = Number(activeModeValue);
+    timer.textContent = timeLeft;
+    timeInterval = setInterval(() => {
         timeLeft--;
         timer.textContent = timeLeft;
         if (timeLeft <= 0) {
-            console.log("timer worked as planned");
+            clearInterval(timeInterval);
+            endTest();
         }
     }, 1000);
+}
+function endTest() {
+    clearInterval(timeInterval);
+    wordinput.blur();
+    console.log("testfinished");
 }
 
 function addClass(el, classname) {
@@ -206,6 +219,12 @@ function extraIncorrectLetter(key) {
     extraLetter.classList.add("extra", "letter");
     currentWord.appendChild(extraLetter);
 }
+function resetTest() {
+    clearInterval(timeInterval);
+    testStarted = false;
+    timeLeft = 0;
+    timer.style.opacity = "0";
+}
 
 function wordcheck({ yeah = false, word, untyped = false }) {
     if (yeah) {
@@ -222,6 +241,7 @@ function typingcheck() {
         const isTab = ev.key === "Tab";
         if (isTab) {
             ev.preventDefault();
+            resetTest();
             typemode(false);
             processingWords();
             wordinput.focus();
@@ -258,6 +278,9 @@ function typingcheck() {
                     wordcheck({ yeah: false, word: currentWord });
                 } else {
                     typemode(true);
+                    if (!testStarted) {
+                        startTimer();
+                    }
                     if (key == expected) {
                         addClass(currentLetter, "correct");
                         currentLetter.dataset.uiState = "correct";
@@ -297,9 +320,9 @@ function typingcheck() {
                 if (currentLetter !== currentWord.firstChild) {
                     removeClass(currentLetter, "current");
 
-                    const previousLetter = currentLetter.previousElementSibling;
                     resetletter(previousLetter);
                     addClass(previousLetter, "current");
+                    const previousLetter = currentLetter.previousElementSibling;
                 } else if (currentWord.previousElementSibling) {
                     // This code blocks moves cursor and position to the last chracter of the previous word
                     // From first if code block it confirms that this is the firstletter of element word
@@ -402,7 +425,7 @@ async function main() {
     typingcheck();
 
     document.getElementById("title").addEventListener("click", () => {
-        processingWords();
+        window.location.reload();
     });
 }
 

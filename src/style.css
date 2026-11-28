@@ -23,7 +23,7 @@
     position: absolute;
 }
 #info {
-    font-size: 1rem;
+    font-size: 0.8rem;
     font-family: "DivineDeparture";
     color: var(--frost);
     position: relative;
@@ -49,9 +49,9 @@
     border-radius: 4px;
     backdrop-filter: brightness(20%);
     color: var(--storm);
-    padding: 0.5rem;
+    padding: 0.6rem;
     display: flex;
-    gap: 2rem;
+    gap: 1.4rem;
     border: 2px solid var(--sage);
 }
 
@@ -97,13 +97,15 @@ ul {
     margin: 1rem 2rem;
 }
 a {
-    color: var(--storm);
+    font-size: 1.4rem;
+    color: var(--sage);
     display: inline-block;
-    box-shadow: 0 2px 0 2px var(--rain);
+    box-shadow: 0 2px 0 var(--rain);
     text-align: center;
-    padding: 5px;
-    border: 2px solid var(--rain);
-    border-radius: 12px;
+    padding: 3px;
+    border: 1px solid var(--rain);
+    border-radius: 8px;
+    backdrop-filter: brightness(80%);
 }
 a:hover,
 #modes span:hover,
@@ -117,7 +119,7 @@ a:hover,
 }
 a:active {
     transform: translateY(5px);
-    box-shadow: 0 1px 0 1px;
+    box-shadow: 0 1px 0 var(--rain);
     color: var(--mist);
 }
 nav {
