@@ -45,3 +45,7 @@ Well, you can contribute to this code, which is super messy. I don't think anyon
 ## This README Ended Here
 
 I can't yappp much. What are you waiting for? Just go type and enjoy the web!
+
+## Past look
+
+![HomePage](./src/past.png)
