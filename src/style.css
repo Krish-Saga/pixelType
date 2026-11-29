@@ -20,7 +20,6 @@
 }
 
 .timer {
-    opacity: 1;
     font-size: 3.5rem;
     position: absolute;
 }
@@ -146,6 +145,16 @@ main {
     display: flex;
     align-items: center;
     justify-content: center;
+}
+.wpm {
+    position: absolute;
+    left: 4rem;
+    font-size: 3rem;
+    font-family: "Pixelify Sans";
+    color: var(--frost);
+    background: rgba(18, 22, 30, 0.58);
+    backdrop-filter: blur(10px);
+    border-radius: 8px;
 }
 
 #typing-main {

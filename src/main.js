@@ -3,6 +3,7 @@ const typingMain = document.getElementById("typing-main");
 const cursor = document.getElementById("cursor");
 const wordinput = document.getElementById("type");
 const words = document.getElementById("words");
+const info = document.getElementById("info");
 const engwords = english.words;
 let wordsOffset = 0;
 let Imgindex = 0;
@@ -21,6 +22,7 @@ let timeInterval = null;
 let testStarted = false;
 let completedWords = 0;
 const timer = document.createElement("span");
+const WpmDisplay = document.createElement("span");
 
 function modeValue() {
     const numberSpans = document.querySelectorAll("#modeNumbers > span");
@@ -138,20 +140,14 @@ function startTimer() {
     }
 }
 function updateWordDispaly() {
-    timer.textContent = `${completedWords}/${activeModeValue}`;
     completedWords = document.querySelectorAll(
         '.word:not([data-ui-state="untyped"])',
     ).length;
+
+    timer.textContent = `${completedWords}/${activeModeValue}`;
     if (completedWords >= activeModeValue) {
-        Console.log("got here");
         endTest();
     }
-}
-function endTest() {
-    clearInterval(timeInterval);
-    wordinput.blur();
-    console.log("testfinished");
-    console.log(Wpm());
 }
 
 function addClass(el, classname) {
@@ -240,11 +236,20 @@ function wordcheck({ yeah = false, word, untyped = false }) {
     }
 }
 
+function endTest() {
+    clearInterval(timeInterval);
+    resetTest();
+    wordinput.blur();
+    const wpm = WpmCount();
+    WpmDisplay.style.opacity = "1";
+    addClass(WpmDisplay, "wpm");
+    WpmDisplay.textContent = `Wpm: ${wpm}`;
+    info.appendChild(WpmDisplay);
+}
 function gameSt() {
     if (testStarted) return;
     testStarted = true;
     timer.style.opacity = "1";
-    const info = document.getElementById("info");
     timer.classList.add("timer");
     info.appendChild(timer);
     startingTime = Date.now(); // This method gives the time elapsed from 1970 lol ( good to know when started test)
@@ -255,7 +260,7 @@ function gameSt() {
     }
 }
 
-function Wpm() {
+function WpmCount() {
     const CorrectWords = document.querySelectorAll(
         '.word[data-ui-state="typed"]',
     );
@@ -289,6 +294,10 @@ function typingcheck() {
         const wrongWordCounts = currentWord?.querySelectorAll(":scope>.extra");
         const expected = currentLetter?.getAttribute("data-char") || " ";
         if (ev.inputType === "insertText") {
+            const letrs = currentWord.querySelectorAll(":scope>.letter");
+            const allCorrect = [...letrs].every((letrs) => {
+                return letrs.dataset.uiState === "correct";
+            });
             if (currentLetter && currentWord) {
                 if (
                     currentWord.firstElementChild === currentLetter &&
@@ -331,10 +340,6 @@ function typingcheck() {
                 !currentLetter &&
                 currentWord !== wordswrapper.lastElementChild
             ) {
-                const letrs = currentWord.querySelectorAll(":scope>.letter");
-                const allCorrect = [...letrs].every((letrs) => {
-                    return letrs.dataset.uiState === "correct";
-                });
                 if (key === expected) {
                     removeClass(currentWord, "current");
                     addClass(
@@ -342,6 +347,12 @@ function typingcheck() {
                         "current",
                     );
                     addClass(currentWord.nextElementSibling, "current");
+                    wordcheck({ yeah: allCorrect, word: currentWord });
+                } else if (key !== expected && wrongWordCounts.length < 22) {
+                    extraIncorrectLetter(key);
+                }
+            } else {
+                if (key === expected) {
                     wordcheck({ yeah: allCorrect, word: currentWord });
                 } else if (key !== expected && wrongWordCounts.length < 22) {
                     extraIncorrectLetter(key);
