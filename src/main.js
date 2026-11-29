@@ -176,8 +176,8 @@ function randWords(wordlength) {
     });
 }
 function imgtoggle() {
-    Imgindex = (Imgindex % 8) + 1;
     document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back${Imgindex}.webp')`;
+    Imgindex = (Imgindex % 12) + 1;
 }
 
 async function processingWords() {
@@ -237,7 +237,7 @@ function wordcheck({ yeah = false, word, untyped = false }) {
 }
 function typingcheck() {
     wordinput.focus();
-    wordinput.addEventListener("keydown", (ev) => {
+    document.addEventListener("keydown", (ev) => {
         const isTab = ev.key === "Tab";
         if (isTab) {
             ev.preventDefault();
@@ -414,7 +414,7 @@ function typingcheck() {
 }
 
 async function main() {
-    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back8.webp')`; // Sets Background Image
+    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back11.webp')`; // Sets Background Image
     document.getElementById("imgtoggle").addEventListener("click", imgtoggle); // Makes the image button active
     processingWords();
     moveWindow();

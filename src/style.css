@@ -13,8 +13,10 @@
 }
 .extra {
     font-family: "DivineDeparture";
-    color: red;
-    filter: brightness(70%);
+    color: #d96b6b;
+    text-shadow:
+        0 0 1px rgba(217, 107, 107, 0.6),
+        0 0 8px rgba(180, 60, 60, 0.45);
 }
 
 .timer {
@@ -79,6 +81,7 @@
 }
 
 body {
+    image-rendering: pixelated;
     height: 100vh;
     font-family: "DivineDeparture";
     cursor: var(--cursor-default);
@@ -150,17 +153,25 @@ main {
 }
 
 #typing-main {
-    /* background-color: rgba(255, 255, 255, 0.4); */
-    backdrop-filter: blur(10px);
-    border-radius: 8px;
+    background: rgba(
+        18,
+        22,
+        30,
+        0.58
+    ); /* Protects text on bright daytime backgrounds */
+    backdrop-filter: blur(6px);
+    border: 1px solid rgba(200, 216, 223, 0.25);
+    border-radius: 12px;
+    padding: 1rem 0;
     outline: 0;
     margin-top: 2rem;
     width: 90vw;
-    height: 200px;
+    height: 215px;
     display: block;
     overflow: hidden;
     position: relative;
 }
+
 #words {
     font-weight: 800;
     font-family: "DivineDeparture";
@@ -177,17 +188,23 @@ main {
     overflow: hidden;
 }
 .word {
+    /* Removed individual backdrop-filter */
     margin: 0 11px;
     display: inline-block;
     line-height: 1.8;
-    text-align: justify;
     font-size: 2.2rem;
-    /* color: var(--ink); */
-    color: rgba(255, 255, 255, 0.4);
+    color: rgba(
+        233,
+        239,
+        241,
+        0.52
+    ); /* Soft --frost tint for untyped letters */
 }
+
 .wrongUnderline {
     text-decoration: underline;
-    text-decoration-color: red;
+    text-decoration-color: #ff7b7b;
+    text-underline-offset: 6px;
 }
 @keyframes blink {
     0% {
@@ -201,11 +218,17 @@ main {
     }
 }
 .correct {
+    text-shadow:
+        0 0 2px rgba(255, 255, 255, 0.9),
+        0 0 12px rgba(56, 189, 248, 0.65),
+        0 0 24px rgba(56, 189, 248, 0.3);
     color: var(--frost);
 }
 .incorrect {
-    color: red;
-    filter: brightness(90%);
+    color: #ff7b7b;
+    text-shadow:
+        0 0 1px rgba(255, 180, 180, 0.8),
+        0 0 10px rgba(255, 107, 107, 0.55);
 }
 #cursor {
     height: 1.4em;
