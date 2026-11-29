@@ -19,6 +19,7 @@ const nav = document.querySelector("nav");
 let timeLeft = 0;
 let timeInterval = null;
 let testStarted = false;
+let completedWords = 0;
 const timer = document.createElement("span");
 
 function modeValue() {
@@ -123,20 +124,28 @@ function moveWindow() {
     textareaMove();
 }
 function startTimer() {
-    timer.style.opacity = "1";
-    const info = document.getElementById("info");
-    timer.classList.add("timer");
-    info.appendChild(timer);
-    timeLeft = Number(activeModeValue);
-    timer.textContent = timeLeft;
-    timeInterval = setInterval(() => {
-        timeLeft--;
-        timer.textContent = timeLeft;
-        if (timeLeft <= 0) {
-            clearInterval(timeInterval);
-            endTest();
-        }
-    }, 1000);
+    activeModeValue = Number(activeModeValue);
+    if (activeMode == "timemode") {
+        timer.textContent = activeModeValue;
+        timeInterval = setInterval(() => {
+            activeModeValue--;
+            timer.textContent = activeModeValue;
+            if (activeModeValue <= 0) {
+                clearInterval(timeInterval);
+                endTest();
+            }
+        }, 1000);
+    }
+}
+function updateWordDispaly() {
+    timer.textContent = `${completedWords}/${activeModeValue}`;
+    completedWords = document.querySelectorAll(
+        '.word:not([data-ui-state="untyped"])',
+    ).length;
+    if (completedWords >= activeModeValue) {
+        Console.log("got here");
+        endTest();
+    }
 }
 function endTest() {
     clearInterval(timeInterval);
@@ -196,10 +205,6 @@ async function processingWords() {
     textareaMove();
 }
 function typemode(toggle) {
-    if (activeMode == "timemode") {
-    } else if (activeMode == "wordmode") {
-        console.log("working");
-    }
     modeNumbers.style.opacity = (+!toggle).toString();
     cursor;
     nav.style.opacity = (+!toggle).toString();
@@ -238,9 +243,15 @@ function wordcheck({ yeah = false, word, untyped = false }) {
 function gameSt() {
     if (testStarted) return;
     testStarted = true;
+    timer.style.opacity = "1";
+    const info = document.getElementById("info");
+    timer.classList.add("timer");
+    info.appendChild(timer);
     startingTime = Date.now(); // This method gives the time elapsed from 1970 lol ( good to know when started test)
     if (activeMode == "timemode") {
         startTimer();
+    } else if (activeMode == "wordmode") {
+        updateWordDispaly();
     }
 }
 
@@ -432,6 +443,9 @@ function typingcheck() {
             }
         }
         moveWindow();
+        if (activeMode == "wordmode") {
+            updateWordDispaly();
+        }
     });
 }
 
