@@ -123,8 +123,6 @@ function moveWindow() {
     textareaMove();
 }
 function startTimer() {
-    if (testStarted) return;
-    testStarted = true;
     timer.style.opacity = "1";
     const info = document.getElementById("info");
     timer.classList.add("timer");
@@ -235,6 +233,17 @@ function wordcheck({ yeah = false, word, untyped = false }) {
         word.dataset.uiState = "typedIncorrectly";
     }
 }
+
+function gameSt() {
+    if (testStarted) return;
+    testStarted = true;
+    const startingTime = Date.now(); // This method gives the time elapsed from 1970 lol ( good to know when started test)
+    if (activeMode == "timemode") {
+        startTimer();
+    }
+}
+
+function Wpm() {}
 function typingcheck() {
     wordinput.focus();
     document.addEventListener("keydown", (ev) => {
@@ -246,7 +255,6 @@ function typingcheck() {
             processingWords();
             wordinput.focus();
         }
-        moveWindow();
     });
     wordinput.addEventListener("beforeinput", (ev) => {
         ev.preventDefault();
@@ -280,7 +288,7 @@ function typingcheck() {
                 } else {
                     typemode(true);
                     if (!testStarted) {
-                        startTimer();
+                        gameSt();
                     }
                     if (key == expected) {
                         addClass(currentLetter, "correct");
