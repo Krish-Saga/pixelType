@@ -184,6 +184,7 @@ function imgtoggle() {
 }
 
 async function processingWords() {
+    resetTest();
     if (activeMode == "timemode") {
         wordlength = Math.ceil(Number(activeModeValue) * 3.5);
     } else if (activeMode == "wordmode") {
@@ -222,6 +223,7 @@ function extraIncorrectLetter(key) {
     currentWord.appendChild(extraLetter);
 }
 function resetTest() {
+    typingMain.querySelector(".result")?.remove();
     clearInterval(timeInterval);
     typemode(false);
     testStarted = false;
@@ -245,9 +247,12 @@ function endTest() {
     resetTest();
     wordinput.blur();
     const wpm = WpmCount();
-    words.innerHTML = `<div class="result"><h2 class="wpm"><u>Wpm</u>: ${wpm}<hr> </h2>  <p class="accuracy"><u> Accuracy </u>: What's that Brother ? (🥀I'm Still working on it.)</p></div>`;
-    moveWindow();
+    const results = document.createElement("div");
+    results.classList.add("result");
+    results.innerHTML = `<div class="result"><h2 class="wpm"><u>Wpm</u>: ${wpm}<hr> </h2>  <p class="accuracy"><u>Accuracy</u>:What's that Brother ? (🥀I'm Still working on it.)</p></div>`;
+    words.innerHTML = "";
     cursor.style.opacity = "0";
+    typingMain.appendChild(results);
 }
 function gameSt() {
     if (testStarted) return;
@@ -282,7 +287,6 @@ function typingcheck() {
         const isTab = ev.key === "Tab";
         if (isTab) {
             ev.preventDefault();
-            resetTest();
             processingWords();
             wordinput.focus();
         }
