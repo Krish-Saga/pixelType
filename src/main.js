@@ -12,13 +12,13 @@ let activeModeValue = document
     .querySelector("#modeNumbers .active")
     .textContent.trim();
 const modeNumbers = document.getElementById("modeNumbers");
+let startingTime;
 const modes = document.querySelectorAll("#modes >span");
 const modediv = document.getElementById("modes");
 const nav = document.querySelector("nav");
 let timeLeft = 0;
 let timeInterval = null;
 let testStarted = false;
-let completeWords = 0;
 const timer = document.createElement("span");
 
 function modeValue() {
@@ -142,6 +142,7 @@ function endTest() {
     clearInterval(timeInterval);
     wordinput.blur();
     console.log("testfinished");
+    console.log(Wpm());
 }
 
 function addClass(el, classname) {
@@ -237,13 +238,25 @@ function wordcheck({ yeah = false, word, untyped = false }) {
 function gameSt() {
     if (testStarted) return;
     testStarted = true;
-    const startingTime = Date.now(); // This method gives the time elapsed from 1970 lol ( good to know when started test)
+    startingTime = Date.now(); // This method gives the time elapsed from 1970 lol ( good to know when started test)
     if (activeMode == "timemode") {
         startTimer();
     }
 }
 
-function Wpm() {}
+function Wpm() {
+    const CorrectWords = document.querySelectorAll(
+        '.word[data-ui-state="typed"]',
+    );
+    let correctCharacters = 0;
+    CorrectWords.forEach((word) => {
+        correctCharacters += word.querySelectorAll(".letter").length;
+    });
+    const totalCharacters = correctCharacters + CorrectWords.length;
+    const elapsedTime = (Date.now() - startingTime) / 60000;
+    const Wpm = totalCharacters / 5 / elapsedTime;
+    return Math.round(Wpm);
+}
 function typingcheck() {
     wordinput.focus();
     document.addEventListener("keydown", (ev) => {
