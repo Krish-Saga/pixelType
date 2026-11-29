@@ -23,7 +23,8 @@
     position: absolute;
 }
 #info {
-    font-size: 0.8rem;
+    font-size: 1rem;
+    font-weight: 800;
     font-family: "DivineDeparture";
     color: var(--frost);
     position: relative;
@@ -47,7 +48,6 @@
 #modes {
     background-color: var(--rain);
     border-radius: 4px;
-    backdrop-filter: brightness(20%);
     color: var(--storm);
     padding: 0.6rem;
     display: flex;

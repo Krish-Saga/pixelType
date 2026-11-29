@@ -320,9 +320,9 @@ function typingcheck() {
                 if (currentLetter !== currentWord.firstChild) {
                     removeClass(currentLetter, "current");
 
+                    const previousLetter = currentLetter.previousElementSibling;
                     resetletter(previousLetter);
                     addClass(previousLetter, "current");
-                    const previousLetter = currentLetter.previousElementSibling;
                 } else if (currentWord.previousElementSibling) {
                     // This code blocks moves cursor and position to the last chracter of the previous word
                     // From first if code block it confirms that this is the firstletter of element word
@@ -414,7 +414,7 @@ function typingcheck() {
 }
 
 async function main() {
-    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back5.jpg')`; // Sets Background Image
+    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back7.webp')`; // Sets Background Image
     document.getElementById("imgtoggle").addEventListener("click", imgtoggle); // Makes the image button active
     processingWords();
     moveWindow();
