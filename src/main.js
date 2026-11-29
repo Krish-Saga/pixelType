@@ -176,8 +176,8 @@ function randWords(wordlength) {
     });
 }
 function imgtoggle() {
-    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back${Imgindex}.jpg')`;
-    Imgindex = (Imgindex % 6) + 1;
+    Imgindex = (Imgindex % 8) + 1;
+    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back${Imgindex}.webp')`;
 }
 
 async function processingWords() {
@@ -414,7 +414,7 @@ function typingcheck() {
 }
 
 async function main() {
-    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back7.webp')`; // Sets Background Image
+    document.body.style.backgroundImage = `url('${import.meta.env.BASE_URL}assets/back8.webp')`; // Sets Background Image
     document.getElementById("imgtoggle").addEventListener("click", imgtoggle); // Makes the image button active
     processingWords();
     moveWindow();
