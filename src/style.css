@@ -11,6 +11,14 @@
     font-weight: normal;
     font-style: normal;
 }
+
+@font-face {
+    font-family: "DivineDepartureNumOnly";
+    src: url("/DepartureMono-Regular.woff2") format("woff2");
+    font-weight: normal;
+    font-style: normal;
+    unicode-range: U+0030-0039;
+}
 .extra {
     font-family: "DivineDeparture";
     color: #d96b6b;
@@ -56,7 +64,6 @@
     margin: 0;
     padding: 0;
     box-sizing: border-box;
-    text-decoration: none;
 }
 :root {
     --frost: #e9eff1;
@@ -100,6 +107,7 @@ a {
     display: inline-block;
     box-shadow: 0 2px 0 var(--rain);
     text-align: center;
+    text-decoration: none;
     padding: 3px;
     border: 1px solid var(--rain);
     border-radius: 8px;
@@ -129,6 +137,7 @@ nav {
     flex-direction: column;
     gap: 10px;
     margin: 1rem;
+    height: 100%;
 }
 #navbar {
     position: relative;
@@ -158,8 +167,7 @@ main {
     justify-content: center;
 }
 .wpm {
-    font-family: "Pixelify Sans";
-    text-decoration: underline;
+    font-family: "DivineDepartureNumOnly", "Pixelify Sans";
     letter-spacing: 5px;
     font-size: 3rem;
     color: var(--amber);
@@ -174,7 +182,9 @@ main {
     outline: 0;
     margin-top: 2rem;
     width: 85vw;
-    height: 205px;
+    max-height: 205px;
+    min-height: max-content;
+
     display: block;
     overflow: hidden;
     position: relative;

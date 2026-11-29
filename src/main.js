@@ -245,7 +245,8 @@ function endTest() {
     resetTest();
     wordinput.blur();
     const wpm = WpmCount();
-    words.innerHTML = `<div class="result"><h2 class="wpm">Wpm: ${wpm} </h2>  <p class="accuracy">Accuracy: What's that Brother ? (🥀I'm Still working on it.)</p></div>`;
+    words.innerHTML = `<div class="result"><h2 class="wpm"><u>Wpm</u>: ${wpm}<hr> </h2>  <p class="accuracy"><u> Accuracy </u>: What's that Brother ? (🥀I'm Still working on it.)</p></div>`;
+    moveWindow();
     cursor.style.opacity = "0";
 }
 function gameSt() {
