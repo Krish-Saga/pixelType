@@ -42,10 +42,6 @@
     font-weight: 800;
 }
 
-/* #modeNumbers > span:active, */
-/* #modes > span:active { */
-/* } */
-
 #modeNumbers,
 #modes {
     background-color: var(--rain);
@@ -153,20 +149,15 @@ main {
 }
 
 #typing-main {
-    background: rgba(
-        18,
-        22,
-        30,
-        0.58
-    ); /* Protects text on bright daytime backgrounds */
-    backdrop-filter: blur(6px);
+    background: rgba(18, 22, 30, 0.58);
+    backdrop-filter: blur(5px);
     border: 1px solid rgba(200, 216, 223, 0.25);
     border-radius: 12px;
-    padding: 1rem 0;
+    text-align: justify;
     outline: 0;
     margin-top: 2rem;
-    width: 90vw;
-    height: 215px;
+    width: 85vw;
+    height: 205px;
     display: block;
     overflow: hidden;
     position: relative;
@@ -188,17 +179,11 @@ main {
     overflow: hidden;
 }
 .word {
-    /* Removed individual backdrop-filter */
     margin: 0 11px;
     display: inline-block;
-    line-height: 1.8;
-    font-size: 2.2rem;
-    color: rgba(
-        233,
-        239,
-        241,
-        0.52
-    ); /* Soft --frost tint for untyped letters */
+    line-height: 2;
+    font-size: 2rem;
+    color: rgba(233, 239, 241, 0.52);
 }
 
 .wrongUnderline {

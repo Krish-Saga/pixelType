@@ -246,6 +246,7 @@ function typingcheck() {
             processingWords();
             wordinput.focus();
         }
+        moveWindow();
     });
     wordinput.addEventListener("beforeinput", (ev) => {
         ev.preventDefault();
