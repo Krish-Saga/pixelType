@@ -124,11 +124,22 @@ nav {
     margin: 1rem 0;
     display: flex;
 }
+.result {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin: 1rem;
+}
 #navbar {
     position: relative;
     display: flex;
     align-items: center;
     justify-content: flex-end;
+}
+.accuracy {
+    white-space: normal;
+    font-size: 2rem;
+    color: var(--frost);
 }
 
 #title {
@@ -147,14 +158,11 @@ main {
     justify-content: center;
 }
 .wpm {
-    position: absolute;
-    left: 4rem;
-    font-size: 3rem;
     font-family: "Pixelify Sans";
-    color: var(--frost);
-    background: rgba(18, 22, 30, 0.58);
-    backdrop-filter: blur(10px);
-    border-radius: 8px;
+    text-decoration: underline;
+    letter-spacing: 5px;
+    font-size: 3rem;
+    color: var(--amber);
 }
 
 #typing-main {

@@ -22,7 +22,6 @@ let timeInterval = null;
 let testStarted = false;
 let completedWords = 0;
 const timer = document.createElement("span");
-const WpmDisplay = document.createElement("span");
 
 function modeValue() {
     const numberSpans = document.querySelectorAll("#modeNumbers > span");
@@ -126,13 +125,13 @@ function moveWindow() {
     textareaMove();
 }
 function startTimer() {
-    activeModeValue = Number(activeModeValue);
+    timeLeft = Number(activeModeValue);
     if (activeMode == "timemode") {
-        timer.textContent = activeModeValue;
+        timer.textContent = timeLeft;
         timeInterval = setInterval(() => {
-            activeModeValue--;
-            timer.textContent = activeModeValue;
-            if (activeModeValue <= 0) {
+            timeLeft--;
+            timer.textContent = timeLeft;
+            if (timeLeft <= 0) {
                 clearInterval(timeInterval);
                 endTest();
             }
@@ -191,11 +190,14 @@ async function processingWords() {
         wordlength = Number(activeModeValue);
     }
     randWords(wordlength);
+
     addClass(document.querySelector(".word"), "current");
     addClass(document.querySelector(".letter"), "current");
+
     typingMain.focus();
     // Don't touch this first calculates font to place cursor in it's place
     await document.fonts.ready;
+
     //==========================================
     moveWindow();
     textareaMove();
@@ -221,9 +223,11 @@ function extraIncorrectLetter(key) {
 }
 function resetTest() {
     clearInterval(timeInterval);
+    typemode(false);
     testStarted = false;
     timeLeft = 0;
     timer.style.opacity = "0";
+    cursor.style.opacity = "1";
 }
 
 function wordcheck({ yeah = false, word, untyped = false }) {
@@ -241,10 +245,8 @@ function endTest() {
     resetTest();
     wordinput.blur();
     const wpm = WpmCount();
-    WpmDisplay.style.opacity = "1";
-    addClass(WpmDisplay, "wpm");
-    WpmDisplay.textContent = `Wpm: ${wpm}`;
-    info.appendChild(WpmDisplay);
+    words.innerHTML = `<div class="result"><h2 class="wpm">Wpm: ${wpm} </h2>  <p class="accuracy">Accuracy: What's that Brother ? (🥀I'm Still working on it.)</p></div>`;
+    cursor.style.opacity = "0";
 }
 function gameSt() {
     if (testStarted) return;
@@ -280,7 +282,6 @@ function typingcheck() {
         if (isTab) {
             ev.preventDefault();
             resetTest();
-            typemode(false);
             processingWords();
             wordinput.focus();
         }
@@ -308,20 +309,24 @@ function typingcheck() {
                 if (
                     currentLetter !== currentWord.firstElementChild &&
                     key === " " &&
-                    currentWord !== wordswrapper.lastElementChild
+                    currentWord
                 ) {
-                    const nextWord = currentWord.nextElementSibling;
-                    const nextLetter = nextWord.firstElementChild;
-                    addClass(nextLetter, "current");
-                    addClass(nextWord, "current");
-                    addClass(currentWord, "wrongUnderline");
-                    removeClass(currentWord, "current");
-                    removeClass(currentLetter, "current");
-                    wordcheck({ yeah: false, word: currentWord });
+                    if (currentWord === wordswrapper.lastElementChild) {
+                        wordcheck({ yeah: false, word: currentWord });
+                    } else {
+                        const nextWord = currentWord.nextElementSibling;
+                        const nextLetter = nextWord.firstElementChild;
+                        addClass(nextLetter, "current");
+                        addClass(nextWord, "current");
+                        addClass(currentWord, "wrongUnderline");
+                        removeClass(currentWord, "current");
+                        removeClass(currentLetter, "current");
+                        wordcheck({ yeah: false, word: currentWord });
+                    }
                 } else {
-                    typemode(true);
                     if (!testStarted) {
                         gameSt();
+                        typemode(true);
                     }
                     if (key == expected) {
                         addClass(currentLetter, "correct");
