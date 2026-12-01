@@ -229,7 +229,7 @@ function resetTest() {
     testStarted = false;
     timeLeft = 0;
     timer.style.opacity = "0";
-    cursor.style.opacity = "1";
+    cursor.style.visibility = "visible";
 }
 
 function wordcheck({ yeah = false, word, untyped = false }) {
@@ -251,7 +251,7 @@ function endTest() {
     results.classList.add("result");
     results.innerHTML = `<div class="result"><h2 class="wpm"><u>Wpm</u>: ${wpm}<hr> </h2>  <p class="accuracy"><u>Accuracy</u>:What's that Brother ? (🥀I'm Still working on it.)</p></div>`;
     words.innerHTML = "";
-    cursor.style.opacity = "0";
+    cursor.style.visibility = "hidden";
     typingMain.appendChild(results);
 }
 function gameSt() {
