@@ -252,5 +252,8 @@ main {
     transition:
         top 100ms ease,
         left 100ms ease;
-    animation: blink 1s infinite;
+    animation: blink 1.2s infinite;
+}
+#cursor.typing {
+    animation: none;
 }

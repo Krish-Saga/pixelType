@@ -207,7 +207,7 @@ function typemode(toggle) {
     modeNumbers.style.opacity = (+!toggle).toString();
     cursor;
     nav.style.opacity = (+!toggle).toString();
-    cursor.style.animation = "none";
+    cursor.classList.toggle("typing", toggle);
     modediv.style.opacity = (+!toggle).toString();
 }
 function resetletter(letter) {
