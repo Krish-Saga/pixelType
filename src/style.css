@@ -250,8 +250,8 @@ main {
     background: var(--frost);
     position: fixed;
     transition:
-        top 100ms ease,
-        left 100ms ease;
+        top 50ms ease,
+        left 50ms ease;
     animation: blink 1.2s infinite;
 }
 #cursor.typing {
